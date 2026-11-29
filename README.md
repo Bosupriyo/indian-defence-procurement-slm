@@ -49,14 +49,14 @@ Each `.jsonl` record follows a standardized instruction-tuning format:
 
 ## Benchmark Results (`test_100_final_cleaned.jsonl`)
 
-| Model / Baseline | Parameters | Acronym Accuracy | Summarization (ROUGE-L / Faithfulness) | Refusal / Guardrail Accuracy | Overall Score |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Baseline 1:** Rule-Based Heuristic | — | `TBD` | `TBD` | `TBD` | `TBD` |
-| **Baseline 2:** `Qwen2.5-1.5B-Instruct` (Zero-Shot) | 1.5B | `TBD` | `TBD` | `TBD` | `TBD` |
-| **Baseline 3:** `Qwen2.5-7B-Instruct` (Zero-Shot) | 7.0B | `TBD` | `TBD` | `TBD` | `TBD` |
-| **Ours:** `Qwen2.5-1.5B-Instruct` + QLoRA Adapter | 1.5B | **`TBD`** | **`TBD`** | **`TBD`** | **`TBD`** |
+| Model / Baseline | Parameters | ROUGE-1 | ROUGE-2 | ROUGE-L | BERTScore-F1 | Numeric Faithfulness |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Baseline 1:** Rule / Extractive Heuristic | — | 0.3354 | 0.2235 | 0.3020 | 0.3313 | 100.0% *(pure copy)* |
+| **Baseline 2:** `Qwen2.5-1.5B-Instruct` (Zero-Shot) | 1.5B | 0.2745 | 0.0743 | 0.1918 | 0.1157 | 85.0% |
+| **Baseline 3:** `Qwen2.5-7B-Instruct` (Zero-Shot) | 7.0B | 0.5435 | 0.4226 | 0.5025 | 0.4682 | 88.0% |
+| **Ours:** `Qwen2.5-1.5B-Instruct` + QLoRA Adapter | 1.5B | **0.6098** | **0.4580** | **0.5398** | **0.4975** | **91.0%** |
 
-*(Metrics will be updated upon completion of the final evaluation pass on the cleaned 100-item test set.)*
+> **Key Takeaway:** Domain-specific QLoRA fine-tuning enables a **1.5B SLM** to surpass the **7B zero-shot baseline** by **+12.2% relative ROUGE-1** (`0.6098` vs. `0.5435`) and **+7.4% relative ROUGE-L** (`0.5398` vs. `0.5025`) while improving numeric grounding (`91.0%` vs. `88.0%`).
 
 ---
 
