@@ -1,0 +1,5 @@
+Model,ROUGE-1,ROUGE-2,ROUGE-L,BERTScore-F1,Num_Faithfulness_%
+Baseline 1 (Rule/Extractive),0.3354,0.2235,0.302,0.3313,100.0
+Baseline 2 (Zero-Shot 1.5B),0.2745,0.0743,0.1918,0.1157,85.0
+Baseline 3 (Zero-Shot 7B),0.5435,0.4226,0.5025,0.4682,88.0
+Fine-Tuned Defence SLM (1.5B),0.6098,0.458,0.5398,0.4975,91.0
